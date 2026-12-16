@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                String             @id @default(cuid())
+  name              String
+  email             String             @unique
+  password          String
+  refreshToken      String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  generatedContents GeneratedContent[]
+}
+
+model GeneratedContent {
+  id        String      @id @default(cuid())
+  title     String
+  prompt    String
+  content   String
+  type      ContentType
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum ContentType {
+  BLOG
+  YOUTUBE_DESCRIPTION
+  SOCIAL_CAPTION
+}
